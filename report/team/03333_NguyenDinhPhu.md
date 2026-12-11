@@ -1,4 +1,4 @@
-# Báo cáo cá nhân · Day 25 · Nguyễn Đình Phú (2A202603333) · P3
+# Báo cáo cá nhân · Day 25 · Nguyễn Đình Phú (03333) · P3
 
 Nhóm CR7, lớp K5-L2. Vai P3: nhật ký mở box, `fix_log.csv`, ngân sách 40 lượt, báo cáo lỗi model, phiếu lỗi. Task CVAT giữ: lo4 (`D25-CR7-lo4`, task 38; bản sửa `D25-CR7-lo4-fixed`, task 39).
 
@@ -9,7 +9,7 @@ Cách làm: tôi chạy các phép đo bằng script rồi xem từng box bằng
 | Đầu ra | Kết quả |
 |---|---|
 | `ket-qua/audit_log.csv` | 39 dòng `opened=Y` trên 40 (lo1 6, lo2 4, lo3 6, lo4 8, lo5 6, lo6 9); mỗi dòng có mã lỗi, mức, vật quan sát trên camera và số đo |
-| `ket-qua/fix_log.csv` | 4 dòng: lo6 dz −0,45 (thử, thay thế), lo6 dz −0,40 (giữ), lo1 dx −0,4 dy +0,35, lo4 Car ×1,16 giữ đáy; mỗi dòng có lý do, phạm vi, số box, chỉ số trước/sau, box đã xác minh |
+| `ket-qua/fix_log.csv` | 5 dòng: lo6 dz −0,45 (thử), lo6 dz −0,40 (thay thế), lo6 dz −0,45 (chốt cuối theo lead), lo1 dx −0,4 dy +0,35, lo4 Car ×1,16 giữ đáy; mỗi dòng có lý do, phạm vi, số box, chỉ số trước/sau, box đã xác minh |
 | `ket-qua/lo1_fixed.json`, `lo4_fixed.json`, `lo6_fixed.json` | tạo để có chỉ số sau sửa cho `fix_log.csv` |
 | `ket-qua/model_defect_report.md` | bảng class × khoảng cách × lô, nguyên nhân gốc đề xuất, so với Day 24, phần chưa xem |
 | `ket-qua/tickets/TK-1…TK-5.md` | 2 phiếu lỗi model (box ma sát xe thu 31 box; box ma trên cảnh vật 12 box) và 3 phiếu lỗi cả lô (lo4 `L-SIZE`, lo6 `L-Z`, lo1 `L-XY`) |
@@ -28,7 +28,7 @@ Ngân sách: tổng 39/40, vượt mức dự phòng của kế hoạch (4) lên
 | Một cảnh báo của script mà tôi cho là nhầm | `batch_report.json` cờ `L-Z` ở lo3 | Evidence chỉ từ Pedestrian n=7 (đáy −1,73 so với tham chiếu −1,46), trong khi Car n=138 đáy −1,72 gần như đúng tham chiếu −1,74 | Siết ngưỡng theo số box (n ≥ 30) hoặc xét đáy so với mặt đất thay vì so với hằng số |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | lo6 s05f41:p5: tôi định dùng làm bằng chứng `L-Z` (đáy cao hơn mặt đất 1,51 m, lớn nhất lô) | Xem camera thì box nằm trên cửa sổ xe buýt: box ma, không đại diện lỗi cả lô | Chuyển sang Car điển hình sát trung vị lô (s01f43:p11, s03f57:p16) |
 
-**Một điều tôi đổi sau khi mở box:** ban đầu tôi chọn "3 box lệch mạnh nhất" để xác nhận `L-Z` và `L-SIZE` như kế hoạch. Mở ra thì box cực đoan là box ma (lo6 s05f41:p5 và s01f43:p33, 3/4 box nhỏ nhất của lo4), nên tôi chuyển sang Car điển hình và dùng 2 lượt dự phòng cho lo4. Sau đó tôi đổi dz của lo6 từ −0,45 sang −0,40 khi có phép đo thứ hai (điểm LiDAR thấp nhất dưới footprint cho 0,33–0,36 m, còn mặt đất vòng ngoài cho 0,43–0,51 m).
+**Một điều tôi đổi sau khi mở box:** ban đầu tôi chọn "3 box lệch mạnh nhất" để xác nhận `L-Z` và `L-SIZE` như kế hoạch. Mở ra thì box cực đoan là box ma (lo6 s05f41:p5 và s01f43:p33, 3/4 box nhỏ nhất của lo4), nên tôi chuyển sang Car điển hình và dùng 2 lượt dự phòng cho lo4. Với dz của lo6 tôi đổi từ −0,45 sang −0,40 khi có phép đo thứ hai (điểm LiDAR thấp nhất dưới footprint cho 0,33–0,36 m); sau đó Trường (lead) đo lại so với trung vị lô sạch, độ lệch 0,439 m ở cả Car và Cyclist, nên chốt −0,45 (sai số 0,011 m so với 0,039 m của −0,40) và tôi quay lại −0,45.
 
 **Điều tôi vẫn phân vân:** có nên xóa 31 box ma sát xe thu khỏi `lo*_fixed.json` hay không. Tôi chưa xóa vì chưa có quyết định nhóm.
 
@@ -40,7 +40,7 @@ Lỗi một box (E1–E8) chỉ xảy ra ở vài box và cần sửa từng box
 
 **2. Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu một chỉ số trước và sau sửa, và cách xác minh trên box khác.**
 
-Tôi giữ phép sửa khi chỉ số về đúng mức lô sạch và các box mở lại đều đúng. lo4 (Car ×1,16 giữ đáy): trung vị Car 3,54 × 1,49 × 1,27 → 4,11 × 1,72 × 1,48 m; số Car trong Bảng 4.3 từ 0% lên 53% (lô sạch 61–69%); cờ E3 từ 49 xuống 2. Xác minh trên box khác: s04f27:p1 và s03f52:p42 (không dùng khi chọn tham số) đều khớp xe trên camera, đáy-mặt đất 0,09 m và 0,13 m. Cờ E2 của lo4 tăng nhẹ từ 52 lên 55, tôi chấp nhận vì dao động của ước lượng mặt đất, không hoàn tác. Với lo6, tôi đổi dz từ −0,45 sang −0,40 vì phép đo thứ hai cho giá trị thấp hơn, rồi mở lại 3 box để xác minh bản cuối.
+Tôi giữ phép sửa khi chỉ số về đúng mức lô sạch và các box mở lại đều đúng. lo4 (Car ×1,16 giữ đáy): trung vị Car 3,54 × 1,49 × 1,27 → 4,11 × 1,72 × 1,48 m; số Car trong Bảng 4.3 từ 0% lên 53% (lô sạch 61–69%); cờ E3 từ 49 xuống 2. Xác minh trên box khác: s04f27:p1 và s03f52:p42 (không dùng khi chọn tham số) đều khớp xe trên camera, đáy-mặt đất 0,09 m và 0,13 m. Cờ E2 của lo4 tăng nhẹ từ 52 lên 55, tôi chấp nhận vì dao động của ước lượng mặt đất, không hoàn tác. Với lo6, bản cuối dz −0,45: đáy-mặt đất Car 0,518 → 0,068 m, Cyclist 0,555 → 0,105 m (lô sạch 0,079 / 0,116 m), xác minh bằng s04f47:p6 và s01f56:p3.
 
 **3. Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?**
 

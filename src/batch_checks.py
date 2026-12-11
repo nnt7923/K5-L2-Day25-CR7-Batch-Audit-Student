@@ -51,6 +51,7 @@ class LotContext:
         for box in boxes:
             self.by_frame.setdefault(box["frame"], []).append(box)
         self._points = {}
+        self._planes = {}
 
     def points(self, frame):
         if frame not in self._points:
@@ -59,6 +60,31 @@ class LotContext:
                 raise ValueError(f"{path}: thiếu hoặc sai kích thước BIN (float32 x 4)")
             self._points[frame] = np.fromfile(path, dtype="<f4").reshape(-1, 4)
         return self._points[frame]
+
+    def ground_plane(self, frame):
+        """Robust road plane of one frame, or None when the fit is unusable.
+
+        Kept for reference: on this data the road is not a plane (slopes and kerbs), so a frame-wide
+        fit misplaces the ground of a lot by up to 0.4 m. ground_z() uses the local ring instead."""
+        if frame in self._planes:
+            return self._planes[frame]
+        pts = self.points(frame)
+        near = pts[np.hypot(pts[:, 0], pts[:, 1]) <= MAX_RANGE]
+        plane = None
+        if len(near) >= 500:
+            mask = near[:, 2] <= np.percentile(near[:, 2], 30)
+            for _ in range(4):
+                if mask.sum() < 100:
+                    break
+                design = np.c_[near[mask, 0], near[mask, 1], np.ones(int(mask.sum()))]
+                coef, *_ = np.linalg.lstsq(design, near[mask, 2], rcond=None)
+                residual = near[:, 2] - (coef[0] * near[:, 0] + coef[1] * near[:, 1] + coef[2])
+                mask = np.abs(residual) <= 0.15
+                plane = coef
+            if plane is not None and not np.all(np.isfinite(plane)):
+                plane = None
+        self._planes[frame] = plane
+        return plane
 
     def footprint(self, box):
         pts = self.points(box["frame"])
@@ -71,7 +97,9 @@ class LotContext:
         return pts[(u <= box["l"] / 2) & (v <= box["w"] / 2) & (abs(pts[:, 2] - box["z"]) <= box["h"] / 2)]
 
     def ground_z(self, box):
-        """5th percentile of the ring 0–4 m around the footprint, or None when the ring is too sparse."""
+        """Ground height under the box: 5th percentile of the 0–4 m ring around the footprint.
+
+        The ring is local on purpose: a frame-wide plane is off by up to 0.4 m on these roads."""
         pts, u, v = self.footprint(box)
         l, w = box["l"] / 2, box["w"] / 2
         z = pts[(u <= l + 4) & (v <= w + 4) & ((u > l) | (v > w)), 2]
@@ -118,6 +146,9 @@ MIN_CLASS = 5      # boxes of one class needed before its median is evidence
 Z_TOL = 0.30       # |median (base - ground_z)|, metres — the same 0.3 m as code E2 in the README
 REF_TOL = 0.25     # |median base - REF_BASE|, metres
 LOT_TOL = 0.20     # |median base - median of the other lots|, metres
+Z_PEER_TOL = 0.25  # |median (base - ground) - same metric of the other lots|, metres:
+                   # the ring that measures the ground moves with the box, so 0.05-0.10 m of that
+                   # metric is measurement noise; 0.25 m keeps the rule above it
 SIZE_TOL = 0.10    # how far the mean size ratio sits from 1, e.g. 0.10 = a 10% scale error
 UNIFORM_TOL = 1.06 # max/min of the three ratios: a whole-lot resize scales l, w and h together
 INSIDE_TOL = 0.70  # share of boxes inside Table 4.3
@@ -207,6 +238,12 @@ def batch_rule_base(lot, ctx):
         peer = statistics.median(peers) if peers else None
         if peer is not None and abs(row["base"] - peer) <= LOT_TOL:
             continue
+        peer_z = [s["z_off"] for s in other_lots(ctx.name, cls) if s["z_off"] is not None]
+        if peer_z:
+            peer_z_med = statistics.median(peer_z)
+            evidence[f"median_z_other_lots_{cls.lower()}"] = round(peer_z_med, 3)
+            if abs(row["z_off"] - peer_z_med) <= Z_PEER_TOL:
+                continue
         evidence[f"ref_{cls.lower()}"] = REF_BASE[cls]
         if peer is not None:
             evidence[f"base_other_lots_{cls.lower()}"] = round(peer, 3)
