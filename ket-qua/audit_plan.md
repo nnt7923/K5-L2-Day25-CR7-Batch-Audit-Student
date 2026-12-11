@@ -4,6 +4,21 @@ Lớp K5-L2. Phân vai theo [TEAM.md](../TEAM.md): P1 Trường (lead), P2 Phúc
 
 Nguyên tắc chung: mỗi lô được so với **hai mốc** cùng lúc, (a) giá trị tham chiếu trong README/Bảng 4.3 và (b) **trung vị của 5 lô còn lại** cùng class. Chỉ cảnh báo lỗi cả lô khi lệch cả hai mốc. Lệch mốc (a) nhưng cả 6 lô cùng lệch như nhau thì coi là lỗi chung của model, ghi báo cáo lỗi model, không gán `L-*` cho lô. Chỉ xét class có ≥ 5 box trong lô và box trong bán kính ngang 50 m.
 
+## 0. Số box theo class (trong bán kính 50 m)
+
+Mỗi lô 6 frame.
+
+| Lô | Tổng box | Car | Cyclist | Pedestrian | Truck | Bus |
+|---|---:|---:|---:|---:|---:|---:|
+| lo1 | 220 | 141 | 69 | 9 | 0 | 0 |
+| lo2 | 145 (114 trong 50 m) | 61 | 30 | 13 | 8 | 2 |
+| lo3 | 183 | 138 | 38 | 7 | 0 | 0 |
+| lo4 | 170 | 135 | 30 | 5 | 0 | 0 |
+| lo5 | 182 | 123 | 49 | 10 | 0 | 0 |
+| lo6 | 192 | 128 | 59 | 5 | 0 | 0 |
+
+Hệ quả: Car và Cyclist đủ box ở mọi lô để kết luận theo class. Pedestrian chỉ 5–13 box mỗi lô, Truck/Bus chỉ có ở lo2 và quá ít, nên cảnh báo trên các class này tối đa là Hold nếu không được box mở xác nhận.
+
 ## 1. Giả thuyết (≥ 3, mỗi giả thuyết có cách bác bỏ)
 
 - H1 (`L-Z`): có ít nhất một lô mà một class (dự kiến Car, class nhiều box nhất) bị dịch đều theo trục z, vì lỗi độ cao là lỗi cả lô dễ xảy ra nhất khi sai calib/offset mặt đất. Đo: trung vị (đáy box − `ground_z`) theo class. **Bác bỏ** nếu ở mọi lô, |trung vị (đáy − mặt đất)| ≤ 0,15 m **và** |trung vị đáy box − REF_BASE| ≤ 0,15 m.
