@@ -1,18 +1,18 @@
 # Pre-label có tiết kiệm công không · Nhóm CR7
 
-Người đo: P4. Frame Day 24 đã đo: `s03f06` (làn L3 của nhóm ở Day 24) · bản CSV sau khi sửa: `local/t1_final.csv` (job CVAT 27, 11 cuboid) · Day 24 v1: snapshot khoá `r2_L3_K2.csv`, lưu thành `local/day24_v1.csv` · pre-label: PointPillars Day 14 với `best_config.json` của nhóm, 14 box (13 Car, 1 Cyclist) · lệnh: `python scripts/prelabel.py cost <A.csv> <B.csv> --frame s03f06`
+Người đo: P4. Frame Day 24 đã đo: `s03f06` (làn L3 của nhóm ở Day 24) · bản CSV sau khi sửa: `local/t1_final_v2.csv` (job CVAT 27, 15 cuboid, đã thêm 4 box bị sót) · Day 24 v1: snapshot khoá `r2_L3_K2.csv`, lưu thành `local/day24_v1.csv` · pre-label: PointPillars Day 14 với `best_config.json` của nhóm, 14 box (13 Car, 1 Cyclist) · lệnh: `python scripts/prelabel.py cost <A.csv> <B.csv> --frame s03f06`
 
 | So sánh | Giữ nguyên | Sửa | Xóa | Thêm | Công sửa (0,3·xóa + 1·thêm + 0,5·sửa) |
 |---|---:|---:|---:|---:|---:|
-| pre-label → bản bạn sửa | 1 | 10 | 3 | 0 | 5,9 |
+| pre-label → bản bạn sửa | 1 | 10 | 3 | 4 | 9,9 |
 | pre-label → Day 24 v1 | 9 | 2 | 3 | 4 | 5,9 |
-| bản bạn sửa → Day 24 v1 | 1 | 10 | 0 | 4 | 9,0 |
+| bản bạn sửa → Day 24 v1 | 1 | 13 | 1 | 1 | 7,8 |
 
-Vẽ mới toàn bộ tốn 1 × số box: 11 công cho bản tôi sửa, 15 công cho Day 24 v1. Sửa pre-label tiết kiệm được **46%** công so với vẽ lại bản của tôi (5,9 / 11) và **61%** so với vẽ lại Day 24 v1 (5,9 / 15).
+Vẽ mới toàn bộ tốn 1 × số box: 15 công cho bản tôi sửa, 15 công cho Day 24 v1. Sửa pre-label tiết kiệm được **34%** công so với vẽ lại bản của tôi (9,9 / 15) và **61%** so với vẽ lại Day 24 v1 (5,9 / 15). Trong 9,9 công của tôi có 4 công là thêm 4 box bị sót; phần sửa và xóa box của model chỉ tốn 5,9 công.
 
-Bản tôi sửa lại **xa Day 24 v1 hơn** pre-label gốc (9,0 so với 5,9 công). Trong 10 box tôi sửa, 8 box có một cạnh lệch hơn 0,2 m, chủ yếu do tôi nới rộng để bao gương và hạ đáy sát đất; hướng chỉ thay đổi ở p8 và p12. Ví dụ Car p3: rộng 1,70 → 2,12 m, vượt cận trên 2,1 m của Bảng 4.3. Day 24 v1 giữ chiều rộng của model (khoảng 1,7–1,8 m), tức là không tính gương. Đây là chỗ hai người gán hiểu quy ước khác nhau, không phải lỗi của model. Bài học: phải thống nhất quy ước "có bao gương không" trước khi sửa, nếu không công sửa tăng mà chất lượng không tăng.
+Bản tôi sửa lại **xa Day 24 v1 hơn** pre-label gốc (7,8 so với 5,9 công). Trong 10 box tôi sửa, 8 box có một cạnh lệch hơn 0,2 m, chủ yếu do tôi nới rộng để bao gương và hạ đáy sát đất; hướng chỉ thay đổi ở p8 và p12. Ví dụ Car p3: rộng 1,70 → 2,12 m, vượt cận trên 2,1 m của Bảng 4.3. Day 24 v1 giữ chiều rộng của model (khoảng 1,7–1,8 m), tức là không tính gương. Đây là chỗ hai người gán hiểu quy ước khác nhau, không phải lỗi của model. Bài học: phải thống nhất quy ước "có bao gương không" trước khi sửa, nếu không công sửa tăng mà chất lượng không tăng.
 
-Một lỗi `checks.py` bắt được: p14 (Car tại x = 0,4, y = −0,1, cách xe thu dữ liệu 0,5 m). Luật `R_DAY` gắn E6 (box ma nằm trên chính xe thu dữ liệu), đúng với nhận định khi mở CVAT. · Một lỗi nó bỏ sót: p8 và p12 bị **ngược hướng 180°** (E1). Mở camera thấy đầu xe quay ngược; Day 24 v1 cũng lật yaw cả hai box (lệch 180°). `R_FLIP` lại gắn cờ p14, nhưng không gắn cờ p8 và p12, vì luật kích thước và số điểm không thấy được hướng xe. Ngoài ra script không bắt được 4 vật thật bị bỏ sót (E5) mà Day 24 v1 có: Cyclist (−9,8; −37,3), Car (−0,1; 18,7), Car (2,8; 22,3), Truck (2,4; −21,2).
+Một lỗi `checks.py` bắt được: p14 (Car tại x = 0,4, y = −0,1, cách xe thu dữ liệu 0,5 m). Luật `R_DAY` gắn E6 (box ma nằm trên chính xe thu dữ liệu), đúng với nhận định khi mở CVAT. · Một lỗi nó bỏ sót: p8 và p12 bị **ngược hướng 180°** (E1). Mở camera thấy đầu xe quay ngược; Day 24 v1 cũng lật yaw cả hai box (lệch 180°). `R_FLIP` lại gắn cờ p14, nhưng không gắn cờ p8 và p12, vì luật kích thước và số điểm không thấy được hướng xe. Ngoài ra script không bắt được vật thật bị model bỏ sót (E5). Day 24 v1 có 4 vật như vậy: Car (−0,1; 18,7), Car (2,8; 22,3), Truck (2,4; −21,2), Cyclist (−9,8; −37,3). Tôi đã vẽ thêm 4 box: hai Car phía sau (tâm lệch so với v1 0,36 m và 0,20 m), vật tại (2,6; −21,8) mà tôi gán là Car còn v1 gán là Truck (dài 3,96 m so với 3,08 m), và một Car tại (−0,05; −17,9) mà v1 không có. Tôi chưa vẽ Cyclist ở (−9,8; −37,3).
 
 ## 3 box tôi tin
 
