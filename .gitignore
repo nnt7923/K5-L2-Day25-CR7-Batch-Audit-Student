@@ -20,6 +20,7 @@ coach_*
 *.pdf
 *.xml
 *.json
+*.csv
 !/templates/*.csv
 !/templates/*.json
 
