@@ -1,0 +1,61 @@
+# Kế hoạch kiểm định · Nhóm CR7
+
+Lớp K5-L2. Phân vai theo [TEAM.md](../TEAM.md): P1 Trường (lead), P2 Phúc (script), P3 Phú (nhật ký), P4 Long (QC), P5 Hiếu (giờ, slide).
+
+Nguyên tắc chung: mỗi lô được so với **hai mốc** cùng lúc, (a) giá trị tham chiếu trong README/Bảng 4.3 và (b) **trung vị của 5 lô còn lại** cùng class. Chỉ cảnh báo lỗi cả lô khi lệch cả hai mốc. Lệch mốc (a) nhưng cả 6 lô cùng lệch như nhau thì coi là lỗi chung của model, ghi báo cáo lỗi model, không gán `L-*` cho lô. Chỉ xét class có ≥ 5 box trong lô và box trong bán kính ngang 50 m.
+
+## 1. Giả thuyết (≥ 3, mỗi giả thuyết có cách bác bỏ)
+
+- H1 (`L-Z`): có ít nhất một lô mà một class (dự kiến Car, class nhiều box nhất) bị dịch đều theo trục z, vì lỗi độ cao là lỗi cả lô dễ xảy ra nhất khi sai calib/offset mặt đất. Đo: trung vị (đáy box − `ground_z`) theo class. **Bác bỏ** nếu ở mọi lô, |trung vị (đáy − mặt đất)| ≤ 0,15 m **và** |trung vị đáy box − REF_BASE| ≤ 0,15 m.
+- H2 (`L-SIZE`): có lô mà một class bị co giãn đều một hệ số (ví dụ Car dài hơn ~10–20%). Đo: trung vị l, w, h theo class; tỉ lệ box nằm trong Bảng 4.3. **Bác bỏ** nếu ở mọi lô, tỉ số trung vị (l, w, h) / trung vị 5 lô còn lại nằm trong [0,93; 1,07] **và** tỉ lệ box trong Bảng 4.3 ≥ 70%.
+- H3 (`L-XY`): có lô mà box bị dịch đều trên mặt bằng. Đo: trung vị vector (tâm các điểm LiDAR trong box − tâm box) theo x, y, quy về lô. **Bác bỏ** nếu ở mọi lô, độ lớn trung vị vector lệch ≤ 0,2 m **và** số điểm trung vị trong box không thấp hơn 60% so với các lô khác.
+- H4 (`L-YAW`): có lô mà Cyclist (hoặc một class) bị quay ngược 180°. Đo: tỉ lệ Cyclist lệch yaw > 135° so với Car gần nhất trong 8 m. **Bác bỏ** nếu ở mọi lô, tỉ lệ này ≤ tỉ lệ trung vị các lô khác + 20 điểm %, hoặc mẫu < 5 Cyclist có Car lân cận (khi đó chỉ Hold, không kết luận).
+- H5 (`L-NONE`, chống báo nhầm): ít nhất 2 lô không có lỗi cả lô; lỗi lẻ (E5 thiếu box, E6 box ma) phân bố đều giữa các lô. **Bác bỏ** nếu tỉ lệ E6 của một lô cao hơn gấp đôi trung vị các lô khác và lặp trên ≥ 30% box một class (khi đó cân nhắc `L-OTHER`).
+
+## 2. Thống kê sẽ tính (script `src/batch_checks.py`)
+
+| Chỉ số | Theo class | So với | Ngưỡng cảnh báo |
+|---|---|---|---|
+| Trung vị đáy box (z − h/2) | Car, Truck, Bus, Cyclist, Pedestrian | đáy tham chiếu trong README và trung vị 5 lô còn lại | lệch > 0,25 m so với REF_BASE **và** > 0,2 m so với các lô khác |
+| Trung vị (đáy box − `ctx.ground_z`) | như trên | 0 và các lô khác | \|trung vị\| > 0,2 m, ≥ 60% box cùng dấu |
+| Trung vị l, w, h | như trên | Bảng 4.3, trung vị 5 lô còn lại | tỉ số ngoài [0,9; 1,1] so với các lô khác |
+| Tỉ lệ box trong Bảng 4.3 | như trên | các lô khác | < 70% **và** thấp hơn trung vị các lô khác ≥ 20 điểm % |
+| Trung vị (tâm điểm trong box − tâm box), x và y | như trên | 0 và các lô khác | độ lớn > 0,25 m và gấp ≥ 2 lần trung vị các lô khác |
+| Tỉ lệ Cyclist lệch yaw > 135° so với Car gần nhất ≤ 8 m | Cyclist | các lô khác | > trung vị các lô khác + 25 điểm %, n ≥ 5 |
+| Tỉ lệ box bị cờ theo mã E2, E3, E6 | mọi class | các lô khác | gấp ≥ 2 lần trung vị các lô khác (chỉ để chọn box mở, không tự kết luận) |
+
+Ngưỡng có thể chỉnh sau khi chạy lần đầu trên 6 lô; mọi lần chỉnh ghi ở mục 5.
+
+## 3. Ngân sách 40 lần mở box
+
+T1 dùng frame Day 24 (không thuộc 6 lô) nên T1 không tốn lượt.
+
+| Batch | T1 đã mở | Vòng 2 | Vòng 3 | Dự phòng | Tổng |
+|---|---:|---:|---:|---:|---:|
+| lo1 | 0 | 4 | 2 | 0 | 6 |
+| lo2 | 0 | 4 | 2 | 0 | 6 |
+| lo3 | 0 | 4 | 2 | 0 | 6 |
+| lo4 | 0 | 4 | 2 | 0 | 6 |
+| lo5 | 0 | 4 | 2 | 0 | 6 |
+| lo6 | 0 | 4 | 2 | 0 | 6 |
+| Dự phòng chung | 0 | 0 | 0 | 4 | 4 |
+| **Cộng** | **0** | **24** | **12** | **4** | **40** |
+
+Cách rút box:
+- Lô **có cảnh báo**: vòng 2 mở 3 box bị lệch mạnh nhất theo chỉ số đã cảnh báo (mỗi box một frame khác nhau) + 1 box ngẫu nhiên cùng class; xem view bên và ít nhất 1 ảnh camera. Vòng 3 mở 2 box **khác** (không trùng box đã mở) sau khi sửa để xác minh.
+- Lô **không cảnh báo**: vòng 2 mở 2 box ngẫu nhiên của class nhiều box nhất + 2 box có cờ E nặng nhất; vòng 3 chỉ dùng lượt nếu đã sửa hoặc thấy nghi vấn, lượt thừa trả về dự phòng.
+- Box ngẫu nhiên rút bằng `random.seed("CR7")` trên danh sách (frame, box_id) của lô.
+- Dự phòng chỉ cấp cho lô có bằng chứng mơ hồ (sau vòng 2 vẫn chưa quyết được) hoặc cần xem camera cho `L-YAW`. P3 (Phú) giữ sổ, cộng `opened=Y` sau mỗi vòng bằng `python scripts/audit_report.py ket-qua/audit_log.csv`.
+
+## 4. Khi nào dừng, khi nào kết luận
+
+- Script cảnh báo một batch: mở tối đa 3 box, xem góc nhìn bên và camera để xác nhận trước khi sửa cả batch. Riêng `L-YAW` phải xem ảnh camera ít nhất 2 box.
+- Coi batch **không có lỗi hàng loạt** khi không chỉ số nào ở mục 2 vượt ngưỡng **và** các box mở ngẫu nhiên không cho thấy cùng một lỗi lặp; vẫn mở ngẫu nhiên 2 box để tránh bỏ sót.
+- **Kết luận là lỗi hàng loạt** khi (1) chỉ số vượt ngưỡng trên một class có ≥ 5 box, (2) lệch rõ so với trung vị các lô khác, và (3) ≥ 2/3 box mở xác nhận cùng hướng lệch. Thiếu (3) thì Hold.
+- **Tham số sửa** lấy từ chính số đo (ví dụ `dz` = −trung vị (đáy − mặt đất); hệ số co giãn = trung vị các lô khác / trung vị lô lỗi; `dyaw` = π cho Cyclist quay ngược), áp bằng `scripts/fix_lot.py --class <class>`.
+- **Giữ phép sửa** khi chạy lại `batch_report_sau_sua.json` thì chỉ số về trong ngưỡng, tỉ lệ cờ E không tăng, và 2 box xác minh đều đúng. Ngược lại thì hoàn tác.
+- Quyết định Release/Hold/Rework theo bảng trong README, áp cho tệp cuối sau sửa; Hold/Rework ghi `root_cause`.
+
+## 5. Thay đổi sau khóa (ghi giờ và lý do)
+
+-

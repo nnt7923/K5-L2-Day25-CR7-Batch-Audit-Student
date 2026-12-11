@@ -1,7 +1,7 @@
 # TEAM · Day 25
 
-- Mã nhóm:
-- Lớp:
+- Mã nhóm: CR7
+- Lớp: K5-L2
 
 Mỗi người có một mã vai `P1` … `P5`; dùng đúng mã này trong mọi nhật ký. T4 có 3 vòng, sau mỗi vòng lô chuyển sang người kế tiếp, nên mỗi lô qua 3 người. `lo1` … `lo6` trong bảng là 6 lô; số lô trong ô là lô bạn phụ trách ở vòng đó.
 
@@ -11,7 +11,11 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| | Ngô Ngọc Trường | P1 | Lead, phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc, diagnosis.json, Git; máy chung; task lo1, lo2 |
+| | Phúc | P2 | Phụ trách script: batch_checks.py, fix_lot.py, batch_report, script_note; task lo3 |
+| | Phú | P3 | Phụ trách nhật ký: audit_log, fix_log, ngân sách, báo cáo lỗi model, phiếu lỗi; task lo4 |
+| | Long | P4 | Phụ trách QC: T1 prelabel_report, qc.csv, decision.md; task lo5 |
+| | Hiếu | P5 | Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide; task lo6 |
 
 ## Chia vòng
 
@@ -41,10 +45,10 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | Vai trò | Thành viên |
 | --- | --- |
-| Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | |
-| Phụ trách script: `batch_checks.py`, `fix_lot.py` | |
-| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | |
-| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | |
-| Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide | |
+| Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | P1 · Trường |
+| Phụ trách script: `batch_checks.py`, `fix_lot.py` | P2 · Phúc |
+| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | P3 · Phú |
+| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | P4 · Long |
+| Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide | P5 · Hiếu |
 
-Làm lô nào thì ngồi máy giữ task của lô đó; máy chung giữ đủ 6 lô (xem [RULES](RULES.md)). Mỗi người ghi một quyết định mình đã đổi sau khi mở box, đưa vào slide 4.
+Task CVAT gốc: lo1, lo2 ở máy P1 (máy chung); lo3 máy P2; lo4 máy P3; lo5 máy P4; lo6 máy P5. Làm lô nào thì ngồi máy giữ task của lô đó; máy chung giữ đủ 6 lô (xem [RULES](RULES.md)). Mỗi người ghi một quyết định mình đã đổi sau khi mở box, đưa vào slide 4.
