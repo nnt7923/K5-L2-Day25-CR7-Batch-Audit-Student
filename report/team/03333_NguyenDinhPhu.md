@@ -1,4 +1,4 @@
-# Báo cáo cá nhân · Day 25 · Nguyễn Đình Phú (2A202603333) · P3
+# Báo cáo cá nhân · Day 25 · Nguyễn Đình Phú (03333) · P3
 
 Nhóm CR7, lớp K5-L2. Vai P3: nhật ký mở box, `fix_log.csv`, ngân sách 40 lượt, báo cáo lỗi model, phiếu lỗi. Task CVAT giữ: lo4 (`D25-CR7-lo4`, task 38; bản sửa `D25-CR7-lo4-fixed`, task 39).
 
