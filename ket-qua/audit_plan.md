@@ -73,4 +73,7 @@ Cách rút box:
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- **15:00** · Ngưỡng `L-Z` dùng 0,30 m (= đúng ngưỡng E2 trong README) thay cho 0,20 m ở mục 2, và vẫn giữ điều kiện lệch **cả ba** mốc (đáy − `ground_z` > 0,30 m, \|đáy − REF_BASE\| > 0,25 m, \|đáy − trung vị 5 lô còn lại\| > 0,20 m). Lý do: với 0,20 m, lo1 (Cyclist 0,209 m) và lo4 (Cyclist 0,213 m) bị cảnh báo nhầm `L-Z` dù cả hai lô đều nằm trong 0,21 m. Sau khi đổi, chỉ lo6 vượt (Car 0,518 · Cyclist 0,555 · Pedestrian 0,873).
+- **15:00** · `L-SIZE` chỉ cảnh báo khi **co giãn đều**: ba tỉ số l, w, h so với 5 lô còn lại phải có max/min ≤ 1,06 và trung bình lệch > 10%. Lý do: lo2 Cyclist có bề rộng 0,78 m so với 0,70 m (tỉ số 1,11) và chiều cao 1,48 m (tỉ số 0,85); nếu chỉ xét "một chiều lệch > 10%" thì lo2 bị báo nhầm `L-SIZE`, trong khi lo4 có cả ba tỉ số 0,88 / 0,86 / 0,85 (lệch đều ~13%) và 0% box Car nằm trong Bảng 4.3.
+- **15:05** · `L-YAW` nâng mẫu tối thiểu từ 5 lên **30 cặp** Cyclist–Car trong 8 m trước khi được gán `L-YAW`. Lý do: lọc 8 m làm mẫu rơi còn n=17 ở lo3, khoảng tin cậy ±12 điểm %, nên 41% của lo3 chồng lấn 26% của lo1. Số đo: lo1 26% (n=35) · lo2 0% (n=3) · lo3 41% (n=17) · lo4 20% (n=15) · lo5 13% (n=23) · lo6 37% (n=27). Dưới 30 cặp, chỉ số này dùng để chọn box mở ở T4, không dùng để kết luận.
+- **15:10** · Thêm rule `L-YAW` và `L-XY` vào `src/batch_checks.py`; `L-XY` chỉ cảnh báo khi ≥ 2 class cùng lệch (quy định ở mục 2 là "một class > 0,25 m và ≥ 2× lô khác"). Lý do: lo2 Car lệch 0,46 m nhưng Cyclist 0,08 m và Pedestrian 0,01 m — lệch một class là hình học "chỉ thấy mặt gần cảm biến", không phải dịch cả lô; lo1 lệch ở Cyclist 0,29 m và Pedestrian 0,32 m (hai class).

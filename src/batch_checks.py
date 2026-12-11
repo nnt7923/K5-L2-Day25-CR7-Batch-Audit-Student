@@ -123,7 +123,12 @@ UNIFORM_TOL = 1.06 # max/min of the three ratios: a whole-lot resize scales l, w
 INSIDE_TOL = 0.70  # share of boxes inside Table 4.3
 SHIFT_TOL = 0.25   # |median (point centre - box centre)|, metres
 OTHER_FACTOR = 2.0 # how many times the other lots' median a signal must beat
+YAW_TOL = 135.0    # degrees between a Cyclist and the nearest Car within YAW_RADIUS
+YAW_RADIUS = 8.0   # metres
+YAW_MARGIN = 0.20  # points over the other lots' median ratio
+MIN_YAW_SAMPLE = 30  # Cyclist-with-Car pairs before the ratio can become a lot-level flag
 STATS = {}         # lot name -> per-class medians, filled by lot_stats() before the rules run
+YAW = {}           # lot name -> (flipped, pairs) Cyclist/Car yaw comparisons
 
 
 def lot_stats(name, lot, ctx):
@@ -158,6 +163,29 @@ def lot_stats(name, lot, ctx):
 def other_lots(name, cls):
     """Per-class stats of every lot except `name`."""
     return [stats[cls] for lot, stats in STATS.items() if lot != name and cls in stats]
+
+
+def lot_yaw(lot):
+    """(flipped, pairs) over Cyclist boxes and the nearest Car within YAW_RADIUS of the same frame."""
+    flipped = pairs = 0
+    by_frame = {}
+    for box in lot:
+        by_frame.setdefault(box["frame"], []).append(box)
+    for group in by_frame.values():
+        cars = [b for b in group if b["label"] == "Car"]
+        if not cars:
+            continue
+        for box in group:
+            if box["label"] != "Cyclist":
+                continue
+            near = [c for c in cars if math.hypot(c["x"] - box["x"], c["y"] - box["y"]) <= YAW_RADIUS]
+            if not near:
+                continue
+            car = min(near, key=lambda c: math.hypot(c["x"] - box["x"], c["y"] - box["y"]))
+            diff = abs(box["yaw"] - car["yaw"]) % math.tau
+            pairs += 1
+            flipped += math.degrees(min(diff, math.tau - diff)) > YAW_TOL
+    return flipped, pairs
 
 
 def batch_rule_base(lot, ctx):
@@ -232,6 +260,26 @@ def batch_rule_center(lot, ctx):
     return {"flag": len(moved) >= 2, "type": "L-XY" if len(moved) >= 2 else "L-NONE", "evidence": evidence}
 
 
+def batch_rule_yaw(lot, ctx):
+    """L-YAW: Cyclists turned against the traffic. Compares each Cyclist yaw with the nearest Car
+    within YAW_RADIUS. A lot-level flag needs MIN_YAW_SAMPLE pairs: below that the interval around
+    the ratio is wider than the gap the rule measures, so the lot is a reason to open camera boxes,
+    not a conclusion (audit_plan.md §5, thay đổi 15:05)."""
+    flipped, pairs = YAW.get(ctx.name, (0, 0))
+    evidence = {"n_cyclist_with_car": pairs}
+    if pairs:
+        evidence["ratio_flipped"] = round(flipped / pairs, 2)
+    if pairs < MIN_YAW_SAMPLE:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+    peers = [f / p for lot, (f, p) in YAW.items() if lot != ctx.name and p >= 15]
+    if not peers:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+    peer = statistics.median(peers)
+    evidence["ratio_other_lots"] = round(peer, 2)
+    flag = flipped / pairs > peer + YAW_MARGIN
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
+
+
 def read_lot(path):
     """Boxes of one lot file. box_id is p<n>, the box's position in its frame, as prelabel.py push and to-csv use."""
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -284,12 +332,14 @@ def run(lots):
     report, flags, table = [], [], []
     prepared = {}
     STATS.clear()
+    YAW.clear()
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
         ctx = LotContext(lot_dir, boxes)
         ctx.name = name
         prepared[name] = (boxes, ctx)
         STATS[name] = lot_stats(name, boxes, ctx)
+        YAW[name] = lot_yaw(boxes)
     for name, (boxes, ctx) in prepared.items():
         for box in boxes:
             for rule_name, rule in box_rules:
