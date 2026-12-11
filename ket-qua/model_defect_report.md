@@ -60,9 +60,14 @@ Phần nguyên nhân gốc chốt ở `diagnosis.json` (P1). Đây là đề xu�
 | lo4 `L-SIZE` | **model** (co kích thước Car) | Chỉ Car co: 3,54 × 1,49 × 1,27 m so với 4,05 × 1,73 × 1,49 m của lo1, lo3, lo5, lo6. Cyclist 1,90 × 0,68 × 1,77 m và Pedestrian không đổi. Đáy-mặt đất của Car vẫn 0,09 m (bình thường) nên không phải lỗi độ cao. Mở s05f09:p19, s02f06:p12: thân xe và điểm LiDAR thò ra ngoài box. |
 | lo1 `L-XY` | **cảm biến** (calib ngoại tham số, dịch ngang đồng đều) | Độ dịch tốt nhất (−0,50; +0,35) m với Car, (−0,40; +0,40) m với Cyclist, cùng hướng ở cả hai class, ổn định theo hệ toàn cục (MAD y 0,10 m) mà không ổn định theo hệ box (0,43 m). Lô sạch lo3 (−0,10; +0,05), lo5 (−0,08; −0,05). |
 | lo2, lo3, lo5 | không có lỗi cả lô | Không chỉ số nào lệch quá nền: đáy-mặt đất Car 0,10 / 0,06 / 0,13 m, độ dịch (−0,05; 0,0), (−0,10; 0,0), (−0,10; 0,0). Ba Cyclist bị cờ ngược yaw của lo3 là box ma (mục 5). |
-| lo1, lo4: Cyclist đáy cao hơn mặt đất 0,2–0,3 m | **không phải lỗi lô**; nguồn gốc (model hay ước lượng mặt đất) chưa kết luận | Đáy Cyclist −1,18 (lo1) và −1,14 (lo4) so với tham chiếu −1,56; (đáy − mặt đất vòng ngoài) 0,31 và 0,23 m so với 0,04–0,11 m ở lo2, lo3, lo5. Car cùng lô bình thường (0,10 và 0,09 m), nên không phải `L-Z` toàn lô. Nhưng phép đo thứ hai (đáy − điểm LiDAR thấp nhất dưới footprint) cho −0,04 và −0,08 m, bằng lô sạch (−0,08…+0,04 m): đáy box nằm đúng chân người, chênh lệch có thể đến từ mặt đất ước lượng bị bờ lề/bụi cây kéo lên. |
+| Cyclist lơ lửng (lo1, lo4) | **model** (đặt đáy Cyclist cao hơn mặt đất) | Đáy Cyclist −1,18 (lo1) và −1,14 (lo4) so với tham chiếu −1,56; đáy − mặt đất vòng ngoài 0,31 và 0,23 m so với 0,04–0,11 m ở lo2, lo3, lo5. Lỗi chỉ ở Cyclist, Car cùng lô bình thường (0,10 và 0,09 m), nên không phải `L-Z` toàn lô. Giới hạn: phép đo thứ hai (đáy − điểm LiDAR thấp nhất dưới footprint) cho −0,04 và −0,08 m, bằng lô sạch, nên một phần độ lệch có thể do mặt đất vòng ngoài bị bờ lề, bụi cây kéo lên. |
 | Cả 6 lô: box ma gần xe thu | **model** (không học vùng thân xe thu) | 31/1061 box (2,9%) cách LiDAR dưới 2,5 m: lo1 6, lo2 1, lo3 7, lo4 5, lo5 5, lo6 7. Điểm tin cậy 0,34–0,51, bằng mức chung của lô (trung vị 0,43–0,50). |
-| Cả 6 lô: box ma trên cảnh vật | **model** | 12 box ma đã xem, đều có 24–395 điểm LiDAR nên `rule_points` (< 5 điểm) bắt 0/12; điểm tin cậy đã có là 0,27–0,61 (ghi nhận 7/12 box) nên không tách được khỏi box thật. |
+| Cả 6 lô: box ma trên cảnh vật | **model** | 12 box ma đã xem, đều có 24–395 điểm LiDAR nên `rule_points` (< 5 điểm) bắt 0/12; điểm tin cậy đã có là 0,27–0,61 (ghi nhận 7/12 box) nên không tách được khỏi box thật. Trong mẫu QC 60 box (`qc.csv`): lo4 4/8 box là E6 nặng (đều trên bụi cây, hàng cây, vỉa hè) và lo5 6/12 box là E6 nặng (cây, bụi cây gán thành ô tô hoặc người, box ma 46 m). |
+
+### Hai lỗi model gặp ở nhiều lô (nộp ở `submit-d25`)
+
+1. **Box ma trên cây, bụi và hàng rào:** lo4 4/8 và lo5 6/12 box QC là E6 nặng; ở các lô còn lại 12 box ma đã xem khi soi đều có 24–395 điểm LiDAR nên `rule_points` bỏ sót. Nguồn: model gán nhãn vật tĩnh thành Car, Pedestrian.
+2. **Cyclist lơ lửng:** lo1 và lo4, đáy cao hơn mặt đất 0,2–0,3 m (số ở bảng trên), chỉ ở Cyclist.
 
 ## 4. So với Day 24
 
