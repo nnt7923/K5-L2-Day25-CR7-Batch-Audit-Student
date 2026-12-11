@@ -1,24 +1,24 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p9,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s01f29,p17,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s01f59,p1,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s01f59,p16,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s01f59,p18,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s01f59,p41,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s03f49,p34,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s03f49,p42,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s04f15,p22,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s05f39,p16,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo1,s05f39,p43,Pedestrian,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,,,,
-lo2,s01f05,p5,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p2,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p11,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p19,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p12,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p1,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
+lo1,s01f29,p9,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,OK,,day-mat dat +0.18 m; 219 diem trong box; kich thuoc 2.01x0.62x1.74 m (lo1_fixed.json)
+lo1,s01f29,p17,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,OK,,day-mat dat -0.11 m; 66 diem trong box; kich thuoc 1.85x0.72x1.81 m (lo1_fixed.json)
+lo1,s01f59,p1,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,E2,chinh,day-mat dat +0.87 m; 185 diem trong box; kich thuoc 1.91x0.73x1.82 m (lo1_fixed.json)
+lo1,s01f59,p16,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,OK,,khong do duoc mat dat; 31 diem trong box; kich thuoc 1.89x0.68x1.79 m (lo1_fixed.json)
+lo1,s01f59,p18,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,E2,chinh,day-mat dat +0.50 m; 106 diem trong box; kich thuoc 1.86x0.70x1.79 m (lo1_fixed.json)
+lo1,s01f59,p41,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,OK,,day-mat dat -0.07 m; 18 diem trong box; kich thuoc 4.00x1.70x1.42 m (lo1_fixed.json)
+lo1,s03f49,p34,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,OK,,day-mat dat -0.04 m; 76 diem trong box; kich thuoc 4.39x1.82x1.52 m (lo1_fixed.json)
+lo1,s03f49,p42,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,E2,chinh,day-mat dat +0.62 m; 169 diem trong box; kich thuoc 1.80x0.70x1.67 m (lo1_fixed.json)
+lo1,s04f15,p22,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,OK,,day-mat dat +0.22 m; 925 diem trong box; kich thuoc 4.67x1.87x1.59 m (lo1_fixed.json)
+lo1,s05f39,p16,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,OK,,day-mat dat -0.22 m; 67 diem trong box; kich thuoc 2.09x0.73x1.65 m (lo1_fixed.json)
+lo1,s05f39,p43,Pedestrian,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P2,E2,chinh,day-mat dat +0.84 m; 76 diem trong box; kich thuoc 0.69x0.86x1.73 m (lo1_fixed.json)
+lo2,s01f05,p5,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E2,chinh,day-mat dat +1.14 m; 12 diem trong box; kich thuoc 2.19x0.76x1.17 m (prelabel.json)
+lo2,s01f44,p2,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,day-mat dat -0.08 m; 37 diem trong box; kich thuoc 2.10x0.85x1.50 m (prelabel.json)
+lo2,s01f44,p11,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,day-mat dat +0.16 m; 25 diem trong box; kich thuoc 4.77x1.78x1.70 m (prelabel.json)
+lo2,s01f44,p19,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,day-mat dat +0.19 m; 374 diem trong box; kich thuoc 1.63x0.81x1.54 m (prelabel.json)
+lo2,s04f12,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,khong do duoc mat dat; 47 diem trong box; kich thuoc 4.47x1.88x1.57 m (prelabel.json)
+lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,day-mat dat +0.12 m; 866 diem trong box; kich thuoc 4.53x1.63x1.41 m (prelabel.json)
+lo2,s04f12,p12,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,khong do duoc mat dat; 148 diem trong box; kich thuoc 7.75x2.44x2.24 m (prelabel.json)
+lo2,s05f28,p1,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,day-mat dat +0.05 m; 68 diem trong box; kich thuoc 3.94x1.83x1.59 m (prelabel.json)
+lo2,s05f28,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E2,chinh,day-mat dat -0.32 m; 1380 diem trong box; kich thuoc 4.78x2.07x2.24 m (prelabel.json)
 lo3,s03f14,p21,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,day-mat dat +0.12 m; 335 diem; kich thuoc trong Bang 4.3 +-15%
 lo3,s03f45,p22,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E2,chinh,day cao hon mat dat +0.35 m; da xem Side view CVAT (ID 6483): banh xe khong cham dat; 40 diem trong box
 lo3,s03f45,p24,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,day-mat dat +0.08 m; 19 diem; kich thuoc trong Bang 4.3 +-15%
