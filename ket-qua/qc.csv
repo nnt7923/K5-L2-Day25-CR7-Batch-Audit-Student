@@ -29,26 +29,26 @@ lo3,s04f59,p17,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867
 lo3,s05f12,p5,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,day-mat dat +0.18 m; 958 diem; kich thuoc trong Bang 4.3 +-15%
 lo3,s05f24,p4,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,day-mat dat +0.13 m; 966 diem; kich thuoc trong Bang 4.3 +-15%
 lo3,s05f24,p8,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,day-mat dat +0.17 m; 17 diem; kich thuoc trong Bang 4.3 +-15%
-lo4,s02f06,p3,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P2,OK,,day-mat dat +0.06 m; 60 diem trong box; kich thuoc 4.54x1.75x1.39 m (lo4_fixed.json)
-lo4,s02f06,p13,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P2,OK,,day-mat dat +0.04 m; 55 diem trong box; kich thuoc 3.51x1.64x1.39 m (lo4_fixed.json)
-lo4,s02f06,p16,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P2,E2,chinh,day-mat dat +0.95 m; 186 diem trong box; kich thuoc 3.38x1.60x1.46 m (lo4_fixed.json)
-lo4,s03f52,p5,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P2,OK,,day-mat dat -0.18 m; 27 diem trong box; kich thuoc 3.98x1.79x1.51 m (lo4_fixed.json)
-lo4,s03f52,p7,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P2,OK,,day-mat dat +0.17 m; 32 diem trong box; kich thuoc 1.78x0.53x1.74 m (lo4_fixed.json)
-lo4,s03f52,p38,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P2,OK,,day-mat dat -0.10 m; 60 diem trong box; kich thuoc 4.24x1.74x1.42 m (lo4_fixed.json)
-lo4,s04f27,p12,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P2,OK,,day-mat dat +0.07 m; 151 diem trong box; kich thuoc 4.54x1.85x1.56 m (lo4_fixed.json)
-lo4,s05f09,p12,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P2,E2,chinh,day-mat dat +0.32 m; 29 diem trong box; kich thuoc 4.26x1.71x1.44 m (lo4_fixed.json)
-lo5,s01f18,p8,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,OK,,day-mat dat -0.18 m; 184 diem trong box; kich thuoc 4.33x1.73x1.38 m (prelabel.json)
-lo5,s01f18,p29,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,E2,chinh,day-mat dat +0.87 m; 37 diem trong box; kich thuoc 3.75x1.65x1.48 m (prelabel.json)
-lo5,s01f40,p6,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,OK,,day-mat dat +0.01 m; 586 diem trong box; kich thuoc 4.63x1.77x1.50 m (prelabel.json)
-lo5,s01f40,p37,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,OK,,day-mat dat +0.09 m; 792 diem trong box; kich thuoc 4.46x1.85x1.48 m (prelabel.json)
-lo5,s02f33,p21,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,OK,,day-mat dat +0.26 m; 87 diem trong box; kich thuoc 4.58x1.94x1.81 m (prelabel.json)
-lo5,s02f33,p27,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,E2,chinh,day-mat dat -0.39 m; 34 diem trong box; kich thuoc 4.07x1.74x1.54 m (prelabel.json)
-lo5,s04f13,p2,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,OK,,day-mat dat -0.15 m; 77 diem trong box; kich thuoc 3.91x1.73x1.46 m (prelabel.json)
-lo5,s04f13,p13,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,OK,,day-mat dat +0.20 m; 536 diem trong box; kich thuoc 4.20x1.70x1.67 m (prelabel.json)
-lo5,s05f19,p7,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,E2,chinh,day-mat dat +0.86 m; 27 diem trong box; kich thuoc 1.21x0.81x1.84 m (prelabel.json)
-lo5,s05f19,p24,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,OK,,khong do duoc mat dat; 12 diem trong box; kich thuoc 3.58x1.66x1.63 m (prelabel.json)
-lo5,s05f19,p25,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,E2,chinh,day-mat dat -0.66 m; 235 diem trong box; kich thuoc 4.30x1.77x1.46 m (prelabel.json)
-lo5,s05f19,p28,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P2,E2,chinh,day-mat dat +0.48 m; 10 diem trong box; kich thuoc 4.16x1.71x1.60 m (prelabel.json)
+lo4,s02f06,p3,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo4,s02f06,p13,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo4,s02f06,p16,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo4,s03f52,p5,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo4,s03f52,p7,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo4,s03f52,p38,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo4,s04f27,p12,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo4,s05f09,p12,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo5,s01f18,p8,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s01f18,p29,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s01f40,p6,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s01f40,p37,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s02f33,p21,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s02f33,p27,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s04f13,p2,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s04f13,p13,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s05f19,p7,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s05f19,p24,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s05f19,p25,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
+lo5,s05f19,p28,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
 lo6,s01f43,p17,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,"pp_id 405; điểm khớp khung 4,09x1,90 m; đáy-mặt đất -0,02 m; yaw lệch 3°"
 lo6,s01f56,p19,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,"pp_id 87; 35 m, 62 điểm khớp khung; đáy-mặt đất -0,02 m"
 lo6,s02f34,p2,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E2,chinh,"pp_id 85; đáy box cao hơn mặt đất 0,74 m, điểm của vật bắt đầu từ ~0,4 m; khung ngang khớp"
