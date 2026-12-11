@@ -11,7 +11,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 2A202603329 | Đỗ Ngọc Trường | P1 | Lead, phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc, diagnosis.json, Git; máy chung; task lo1, lo2 |
+| 2A202603329 | Ngô Ngọc Trường | P1 | Lead, phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc, diagnosis.json, Git; máy chung; task lo1, lo2 |
 | 2A202603303 | Trần Nguyễn Hữu Phúc | P2 | Phụ trách script: batch_checks.py, fix_lot.py, batch_report, script_note; task lo3 |
 | 2A202603333 | Nguyễn Đình Phú | P3 | Phụ trách nhật ký: audit_log, fix_log, ngân sách, báo cáo lỗi model, phiếu lỗi; task lo4 |
 | 2A202603312 | Vũ Văn Long | P4 | Phụ trách QC: T1 prelabel_report, qc.csv, decision.md; task lo5 |
