@@ -15,7 +15,7 @@ Cách làm: tôi viết rule rồi đo bằng script trên 6 lô, không mở bo
 | `ket-qua/script_note.md` | 3 mục: ngưỡng từng rule · 6 ca cảnh báo nhầm đã gặp · 5 loại lỗi script không bắt được |
 | `ket-qua/audit_plan.md §5` | 6 dòng "thay đổi" có giờ và lý do (0,30 m cho `L-Z`, co giãn đều cho `L-SIZE`, n ≥ 30 cho `L-YAW`, ≥ 2 class cho `L-XY`, ngưỡng 0,25 m so với 5 lô) |
 | Bảng class × khoảng cách × lô | 5 class × 5 dải khoảng cách × 6 lô, kèm tỉ lệ E2/E3/E6 và điểm trung vị trong box — chuyển cho P3 viết `model_defect_report.md` |
-| QC lô mình giữ | 10 box lo3 rút theo seed `CR7`, chấm theo số đo từng box (đáy − mặt đất, kích thước so Bảng 4.3, số điểm trong box) |
+| QC lô mình giữ | 10 box lo3 rút theo seed `CR7`, chấm theo lô soi mắt từng box (đáy − mặt đất, kích thước so Bảng 4.3, số điểm trong box) |
 
 ## Phiếu cá nhân (đã điền)
 
