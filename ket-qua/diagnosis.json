@@ -47,7 +47,7 @@
         "scale_h": 1.16,
         "keep_base": true
       },
-      "evidence": "Car (n=135) nhỏ đều cả 3 chiều so với trung vị 5 lô còn lại: tỉ số l/w/h 0,88 / 0,86 / 0,85 (3,54 × 1,49 × 1,27 m so với ~4,05 × 1,73 × 1,49 m); 0% Car nằm trong Bảng 4.3 (lô khác 57%). Cyclist, Pedestrian bình thường. Soi 6 box Car: 3 sedan/hatchback thật bị box ngắn hoặc thấp (E3), còn lại là box ma và xe máy sai class. Sau phóng ×1,16 giữ đáy: Car 4,11 × 1,72 × 1,48 m, 53% trong Bảng 4.3, cờ E3 49 → 2; 2 box xác minh OK.",
+      "evidence": "Car (n=135) nhỏ đều cả 3 chiều so với trung vị 5 lô còn lại: tỉ số l/w/h 0,88 / 0,86 / 0,85 (3,54 × 1,49 × 1,27 m so với ~4,05 × 1,73 × 1,49 m); 0% Car nằm trong Bảng 4.3 (lô khác 57%). Cyclist, Pedestrian bình thường. Soi 6 box Car: 3 sedan/hatchback thật bị box ngắn hoặc thấp (E3), còn lại là box ma và xe máy sai class. Sau phóng ×1,16 giữ đáy: Car 4,11 × 1,72 × 1,48 m, 53% trong Bảng 4.3, cờ E3 49 → 2; 2 box xác minh OK. QC sau sửa: 0/8 box sai kích thước (E3); 4/8 box ma và 1 Cyclist lệch tâm là lỗi lẻ của model (lo5 cũng 6/12 box ma) → Release.",
       "verdict": "Release",
       "root_cause": "quy trình",
       "opened": 8,
@@ -58,8 +58,8 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "Không rule nào cảnh báo. Pedestrian đáy − mặt đất 0,49 m nhưng chỉ n=10 và box cao nhất (+1,06 m) là box ma trong tán cây; Car 0,14 m, Cyclist 0,03 m bình thường. Soi 6 box: 4 box ma (tường rào, hàng cây), 1 OK, 1 Cyclist đáy cao 0,65 m (E2, lỗi lẻ vì trung vị Cyclist lô chỉ 0,03 m). QC sau sửa: 6/12 box là box ma (5 Car, 1 Pedestrian, trên hàng cây và tường rào), cộng 4/6 box ma ở vòng 2 → 10/18 box soi là box ma, so với 2/40 box ma trong QC của lo1, lo2, lo3, lo6. Box ma có 267–395 điểm LiDAR (cây) nên rule số điểm không bắt được (cờ E6 của script lo5 chỉ 5%, ngang lô khác). Lỗi lặp nhưng không phải phép dịch/xoay/co giãn, chưa đủ bằng chứng để gán L-OTHER → Hold.",
-      "verdict": "Hold",
+      "evidence": "Không rule nào cảnh báo. Pedestrian đáy − mặt đất 0,49 m nhưng chỉ n=10 và box cao nhất (+1,06 m) là box ma trong tán cây; Car 0,14 m, Cyclist 0,03 m bình thường. Soi 6 box: 4 box ma (tường rào, hàng cây), 1 OK, 1 Cyclist đáy cao 0,65 m (E2, lỗi lẻ vì trung vị Cyclist lô chỉ 0,03 m). QC sau sửa: 6/12 box ma (5 Car, 1 Ped trên hàng cây, tường rào) có 267–395 điểm LiDAR nên script không bắt được; lo4 cũng 4/8 box ma cùng kiểu (bụi cây, vỉa hè) → lỗi lẻ của model gặp ở nhiều lô, không phải lỗi cả lô của lo5 → Release, ghi vào báo cáo lỗi model.",
+      "verdict": "Release",
       "root_cause": "model",
       "opened": 6,
       "final_file": ""

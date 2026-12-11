@@ -29,14 +29,14 @@ lo3,s04f59,p17,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867
 lo3,s05f12,p5,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,day-mat dat +0.18 m; 958 diem; kich thuoc trong Bang 4.3 +-15%
 lo3,s05f24,p4,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,day-mat dat +0.13 m; 966 diem; kich thuoc trong Bang 4.3 +-15%
 lo3,s05f24,p8,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,day-mat dat +0.17 m; 17 diem; kich thuoc trong Bang 4.3 +-15%
-lo4,s02f06,p3,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
-lo4,s02f06,p13,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
-lo4,s02f06,p16,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
-lo4,s03f52,p5,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
-lo4,s03f52,p7,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
-lo4,s03f52,p38,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
-lo4,s04f27,p12,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
-lo4,s05f09,p12,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,,,,
+lo4,s02f06,p3,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,"xe sẫm màu sau hàng rào, box ôm xe (cam07); chỉ 60 điểm LiDAR do ở xa 34 m"
+lo4,s02f06,p13,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,E6,nang,"box trên vỉa hè cạnh tủ điện (cam06), không có xe; điểm LiDAR chỉ là mặt đường, r=20 m"
+lo4,s02f06,p16,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,E6,nang,"box trên bụi cây (cam08), đáy cao hơn mặt đất 0,95 m; không có xe"
+lo4,s03f52,p5,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,"xe sẫm màu nằm sau hàng cây đúng vị trí box (phóng to cam01), bị che nên chỉ 27 điểm; r=36,7 m"
+lo4,s03f52,p7,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,E7,chinh,"người đi xe máy ở bên phải box (cam07), box lệch sang trái khoảng một bề rộng thân người; r=25 m"
+lo4,s03f52,p38,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,E6,nang,"box trên hàng cây bụi (cam03), không có xe; điểm LiDAR là hàng cây"
+lo4,s04f27,p12,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,"xe sedan xám nhìn từ phía trước (cam01), box khớp, hướng đúng; 151 điểm"
+lo4,s05f09,p12,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,E6,nang,"box trên bụi cây ở ngã tư (cam08), không có xe; r=36,7 m"
 lo5,s01f18,p8,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E3,nhe,box rộng hơn thân xe
 lo5,s01f18,p29,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nang,"cây bị gán thành ô tô (score 0,16)"
 lo5,s01f40,p6,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E3,nhe,"box chật, chưa bao gương"
