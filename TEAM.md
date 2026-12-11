@@ -11,11 +11,11 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| | Ngô Ngọc Trường | P1 | Lead, phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc, diagnosis.json, Git; máy chung; task lo1, lo2 |
-| | Phúc | P2 | Phụ trách script: batch_checks.py, fix_lot.py, batch_report, script_note; task lo3 |
-| | Phú | P3 | Phụ trách nhật ký: audit_log, fix_log, ngân sách, báo cáo lỗi model, phiếu lỗi; task lo4 |
-| | Long | P4 | Phụ trách QC: T1 prelabel_report, qc.csv, decision.md; task lo5 |
-| | Hiếu | P5 | Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide; task lo6 |
+| 03329 | Ngô Ngọc Trường | P1 | Lead, phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc, diagnosis.json, Git; máy chung; task lo1, lo2 |
+| 03303 | Trần Nguyễn Hữu Phúc | P2 | Phụ trách script: batch_checks.py, fix_lot.py, batch_report, script_note; task lo3 |
+| 03333 | Nguyễn Đình Phú | P3 | Phụ trách nhật ký: audit_log, fix_log, ngân sách, báo cáo lỗi model, phiếu lỗi; task lo4 |
+| 03312 | Vũ Văn Long | P4 | Phụ trách QC: T1 prelabel_report, qc.csv, decision.md; task lo5 |
+| 03340 | Đỗ Trung Hiếu | P5 | Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide; task lo6 |
 
 ## Chia vòng
 

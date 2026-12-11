@@ -12,7 +12,9 @@ Two kinds of rules, found by name:
 `lot` is the list of every box in the lot (all frames). `ctx` gives ctx.points_in(box),
 ctx.ground_z(box) and ctx.neighbors(box, r), each read from the frame the box belongs to.
 The starter ships three box rules from Day 24 and ONE lot rule (median box base per class).
-The other lot rules, and the thresholds, are the group's work: write them from audit_plan.md.
+The group wrote the other lot rules (L-Z against the ground plane, L-SIZE, L-XY) and the
+thresholds in ket-qua/audit_plan.md: a lot is flagged only when it deviates from both the
+README reference and the median of the other lots.
 """
 
 import argparse
@@ -107,24 +109,175 @@ def rule_points(box, ctx):
 
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
+# Thresholds come from ket-qua/audit_plan.md §2: a lot only gets an L-* flag when it
+# deviates from BOTH anchors, (a) the README reference and (b) the median of the other lots.
+# A class needs MIN_CLASS boxes before its median counts as evidence; below that the
+# warning stays a reason to open boxes and Hold, never a lot-level conclusion.
+
+MIN_CLASS = 5      # boxes of one class needed before its median is evidence
+Z_TOL = 0.30       # |median (base - ground_z)|, metres — the same 0.3 m as code E2 in the README
+REF_TOL = 0.25     # |median base - REF_BASE|, metres
+LOT_TOL = 0.20     # |median base - median of the other lots|, metres
+SIZE_TOL = 0.10    # how far the mean size ratio sits from 1, e.g. 0.10 = a 10% scale error
+UNIFORM_TOL = 1.06 # max/min of the three ratios: a whole-lot resize scales l, w and h together
+INSIDE_TOL = 0.70  # share of boxes inside Table 4.3
+SHIFT_TOL = 0.25   # |median (point centre - box centre)|, metres
+OTHER_FACTOR = 2.0 # how many times the other lots' median a signal must beat
+YAW_TOL = 135.0    # degrees between a Cyclist and the nearest Car within YAW_RADIUS
+YAW_RADIUS = 8.0   # metres
+YAW_MARGIN = 0.20  # points over the other lots' median ratio
+MIN_YAW_SAMPLE = 30  # Cyclist-with-Car pairs before the ratio can become a lot-level flag
+STATS = {}         # lot name -> per-class medians, filled by lot_stats() before the rules run
+YAW = {}           # lot name -> (flipped, pairs) Cyclist/Car yaw comparisons
+
+
+def lot_stats(name, lot, ctx):
+    """Per-class medians of one lot: base, base - ground, l/w/h, share inside Table 4.3, centre shift."""
+    stats = {}
+    for cls in SIZES:
+        boxes = [b for b in lot if b["label"] == cls]
+        if not boxes:
+            continue
+        z_off, shift = [], []
+        for box in boxes:
+            ground = ctx.ground_z(box)
+            if ground is not None:
+                z_off.append(base(box) - ground)
+            points = ctx.points_in(box)
+            if len(points) >= 3:
+                shift.append((float(points[:, 0].mean()) - box["x"], float(points[:, 1].mean()) - box["y"]))
+        bounds = SIZES[cls]
+        inside = sum(all(bounds[i][0] <= b[k] <= bounds[i][1] for i, k in enumerate("lwh")) for b in boxes)
+        stats[cls] = {
+            "n": len(boxes),
+            "base": statistics.median(base(b) for b in boxes),
+            "z_off": statistics.median(z_off) if z_off else None,
+            "z_sign": (max(sum(v > 0 for v in z_off), sum(v < 0 for v in z_off)) / len(z_off)) if z_off else None,
+            "lwh": tuple(statistics.median(b[k] for b in boxes) for k in "lwh"),
+            "inside": inside / len(boxes),
+            "shift": (statistics.median(s[0] for s in shift), statistics.median(s[1] for s in shift)) if shift else None,
+        }
+    return stats
+
+
+def other_lots(name, cls):
+    """Per-class stats of every lot except `name`."""
+    return [stats[cls] for lot, stats in STATS.items() if lot != name and cls in stats]
+
+
+def lot_yaw(lot):
+    """(flipped, pairs) over Cyclist boxes and the nearest Car within YAW_RADIUS of the same frame."""
+    flipped = pairs = 0
+    by_frame = {}
+    for box in lot:
+        by_frame.setdefault(box["frame"], []).append(box)
+    for group in by_frame.values():
+        cars = [b for b in group if b["label"] == "Car"]
+        if not cars:
+            continue
+        for box in group:
+            if box["label"] != "Cyclist":
+                continue
+            near = [c for c in cars if math.hypot(c["x"] - box["x"], c["y"] - box["y"]) <= YAW_RADIUS]
+            if not near:
+                continue
+            car = min(near, key=lambda c: math.hypot(c["x"] - box["x"], c["y"] - box["y"]))
+            diff = abs(box["yaw"] - car["yaw"]) % math.tau
+            pairs += 1
+            flipped += math.degrees(min(diff, math.tau - diff)) > YAW_TOL
+    return flipped, pairs
+
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """L-Z: one class sits off the ground plane. Needs base - ground, REF_BASE and the other lots to agree."""
     evidence, flag = {}, False
-    for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+    for cls, row in STATS.get(ctx.name, {}).items():
+        if row["n"] < MIN_CLASS:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
+        evidence[f"median_base_{cls.lower()}"] = round(row["base"], 3)
+        evidence[f"n_{cls.lower()}"] = row["n"]
+        if row["z_off"] is None:
+            continue
+        evidence[f"median_z_{cls.lower()}"] = round(row["z_off"], 3)
+        if abs(row["z_off"]) <= Z_TOL or row["z_sign"] < 0.6:
+            continue
+        if abs(row["base"] - REF_BASE[cls]) <= REF_TOL:
+            continue
+        peers = [s["base"] for s in other_lots(ctx.name, cls)]
+        peer = statistics.median(peers) if peers else None
+        if peer is not None and abs(row["base"] - peer) <= LOT_TOL:
+            continue
+        evidence[f"ref_{cls.lower()}"] = REF_BASE[cls]
+        if peer is not None:
+            evidence[f"base_other_lots_{cls.lower()}"] = round(peer, 3)
+        flag = True
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """L-SIZE: one class is resized by a factor. A whole-lot resize multiplies l, w and h by the
+    same number, so the three ratios must agree (UNIFORM_TOL) and their mean must move SIZE_TOL.
+    One dimension alone is not a lot error: Cyclist and Pedestrian boxes vary per object."""
+    evidence, flag = {}, False
+    for cls, row in STATS.get(ctx.name, {}).items():
+        if row["n"] < MIN_CLASS:
+            continue
+        peers = other_lots(ctx.name, cls)
+        if not peers:
+            continue
+        peer_inside = statistics.median(s["inside"] for s in peers)
+        evidence[f"inside_{cls.lower()}"] = round(row["inside"], 2)
+        if row["inside"] >= INSIDE_TOL or row["inside"] > peer_inside - 0.15:
+            continue
+        ratios = [row["lwh"][i] / statistics.median(s["lwh"][i] for s in peers) for i in range(3)]
+        evidence[f"size_ratio_{cls.lower()}"] = [round(r, 2) for r in ratios]
+        if max(ratios) / min(ratios) > UNIFORM_TOL:
+            continue
+        if abs(statistics.mean(ratios) - 1) <= SIZE_TOL:
+            continue
+        evidence[f"inside_other_lots_{cls.lower()}"] = round(peer_inside, 2)
+        flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_center(lot, ctx):
+    """L-XY: boxes shifted on the ground plane. A whole-lot shift moves every class, so it needs
+    two classes over SHIFT_TOL and over OTHER_FACTOR times the other lots. A lone shifted class
+    is left to the boxes opened in T4 (README: a lifted Car centre can come from seeing one face)."""
+    evidence, moved = {}, []
+    for cls, row in STATS.get(ctx.name, {}).items():
+        if row["n"] < MIN_CLASS or row["shift"] is None:
+            continue
+        evidence[f"shift_{cls.lower()}"] = [round(row["shift"][0], 2), round(row["shift"][1], 2)]
+        peers = [math.hypot(*s["shift"]) for s in other_lots(ctx.name, cls) if s["shift"] is not None]
+        if not peers:
+            continue
+        mag, peer = math.hypot(*row["shift"]), statistics.median(peers)
+        if mag > SHIFT_TOL and mag >= OTHER_FACTOR * peer:
+            moved.append(cls)
+    if len(moved) >= 2:
+        evidence["shifted_classes"] = moved
+    return {"flag": len(moved) >= 2, "type": "L-XY" if len(moved) >= 2 else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """L-YAW: Cyclists turned against the traffic. Compares each Cyclist yaw with the nearest Car
+    within YAW_RADIUS. A lot-level flag needs MIN_YAW_SAMPLE pairs: below that the interval around
+    the ratio is wider than the gap the rule measures, so the lot is a reason to open camera boxes,
+    not a conclusion (audit_plan.md §5, thay đổi 15:05)."""
+    flipped, pairs = YAW.get(ctx.name, (0, 0))
+    evidence = {"n_cyclist_with_car": pairs}
+    if pairs:
+        evidence["ratio_flipped"] = round(flipped / pairs, 2)
+    if pairs < MIN_YAW_SAMPLE:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+    peers = [f / p for lot, (f, p) in YAW.items() if lot != ctx.name and p >= 15]
+    if not peers:
+        return {"flag": False, "type": "L-NONE", "evidence": evidence}
+    peer = statistics.median(peers)
+    evidence["ratio_other_lots"] = round(peer, 2)
+    flag = flipped / pairs > peer + YAW_MARGIN
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
@@ -177,9 +330,17 @@ def run(lots):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
     report, flags, table = [], [], []
+    prepared = {}
+    STATS.clear()
+    YAW.clear()
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
         ctx = LotContext(lot_dir, boxes)
+        ctx.name = name
+        prepared[name] = (boxes, ctx)
+        STATS[name] = lot_stats(name, boxes, ctx)
+        YAW[name] = lot_yaw(boxes)
+    for name, (boxes, ctx) in prepared.items():
         for box in boxes:
             for rule_name, rule in box_rules:
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
