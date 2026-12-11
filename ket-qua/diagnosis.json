@@ -1,17 +1,18 @@
 {
-  "group": "N03",
+  "group": "CR7",
   "lots": {
     "lo1": {
       "flag": true,
-      "type": "L-Z",
-      "scope": "Car",
+      "type": "L-XY",
+      "scope": "all",
       "fix": {
-        "dz": -0.2
+        "dx": -0.4,
+        "dy": 0.35
       },
-      "evidence": "median_base_car -1.52 so với -1.74 (n=31); soi 3 box: cả 3 lơ lửng",
+      "evidence": "Tâm điểm LiDAR lệch khỏi tâm box cùng hướng ở 2 class: Cyclist (-0,18; +0,22) m (n=69), Pedestrian (-0,20; +0,25) m (n=9); 5 lô còn lại cùng class lệch ≤ 0,1 m. Soi 4 box vòng 2: 3 box lệch (-0,30…-0,50; +0,20…+0,35) m (E7), 1 box ma. Sau dịch dx -0,4, dy +0,35: lệch còn Cyclist (+0,01; +0,03), Pedestrian (+0,04; +0,04); số điểm trong box Cyclist 52 → 92, Ped 10 → 34; 2 box xác minh OK. Đáy Cyclist − mặt đất 0,31 m sau sửa không phải L-Z: đáy box không đổi (-1,18 m) và bằng lo4 (-1,14 m), ghi vào báo cáo lỗi model.",
       "verdict": "Release",
-      "root_cause": "model",
-      "opened": 7,
+      "root_cause": "cảm biến",
+      "opened": 6,
       "final_file": "lo1_fixed.json"
     },
     "lo2": {
@@ -19,11 +20,62 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "không chỉ số nào vượt ngưỡng; soi 5 box ngẫu nhiên: 0 lỗi chính",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": 5,
+      "evidence": "Không rule nào cảnh báo. Car lệch tâm 0,46 m nhưng Cyclist 0,08 m, Pedestrian 0,01 m: chỉ một class, do LiDAR chỉ thấy mặt gần cảm biến (box Car mở có độ lệch cả hai chiều ±1,9 m). Kích thước Cyclist lệch không đều (rộng ×1,11, cao ×0,85) nên không phải L-SIZE. Soi 4 box: 3 OK, 1 Bus dài 6,35 m ngoài Bảng 4.3 (E3, lỗi lẻ). Lô không có pp_id/pp_score.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 4,
       "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Cyclist ngược > 135° so với Car gần nhất 41% nhưng chỉ n=17 cặp (< 30 cặp quy định), khoảng tin cậy chồng lấn lo1 26% (n=35); không đủ để gán L-YAW. Soi 3 Cyclist bị cờ ngược yaw: 2 box ma (bụi cây, bãi cỏ), 1 không phân định được hướng; không xác nhận L-YAW. Kích thước, đáy, tâm trong ngưỡng. Soi thêm 3 box: 2 box ma, 1 bán tải bị box ngắn (E3, lỗi lẻ).",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.16,
+        "scale_w": 1.16,
+        "scale_h": 1.16,
+        "keep_base": true
+      },
+      "evidence": "Car (n=135) nhỏ đều cả 3 chiều so với trung vị 5 lô còn lại: tỉ số l/w/h 0,88 / 0,86 / 0,85 (3,54 × 1,49 × 1,27 m so với ~4,05 × 1,73 × 1,49 m); 0% Car nằm trong Bảng 4.3 (lô khác 57%). Cyclist, Pedestrian bình thường. Soi 6 box Car: 3 sedan/hatchback thật bị box ngắn hoặc thấp (E3), còn lại là box ma và xe máy sai class. Sau phóng ×1,16 giữ đáy: Car 4,11 × 1,72 × 1,48 m, 53% trong Bảng 4.3, cờ E3 49 → 2; 2 box xác minh OK.",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 8,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Không rule nào cảnh báo. Pedestrian đáy − mặt đất 0,49 m nhưng chỉ n=10 và box cao nhất (+1,06 m) là box ma trong tán cây; Car 0,14 m, Cyclist 0,03 m bình thường. Soi 6 box: 4 box ma (tường rào, hàng cây), 1 OK, 1 Cyclist đáy cao 0,65 m (E2, lỗi lẻ vì trung vị Cyclist lô chỉ 0,03 m).",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "all",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "Đáy box − mặt đất (trung vị): Car 0,518 m (n=128), Cyclist 0,555 m (n=59), Pedestrian 0,87 m (n=5); trung vị 5 lô sạch Car 0,079, Cyclist 0,116 m → cùng lệch 0,439 m ở hai class. Đáy Car -1,23 m so với tham chiếu -1,74 và lô khác -1,70. Soi vòng 2: 2 Car thật có khoảng hở 0,53–0,58 m dưới box (E2); 2 box cực đại là box ma. Sau dz -0,45: Car 0,068, Cyclist 0,105 m (lệch lô sạch -0,011 m), đáy Car -1,68 m; 2 box xác minh OK trên bản -0,45.",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 9,
+      "final_file": "lo6_fixed.json"
     }
   }
 }

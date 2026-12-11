@@ -1,4 +1,3 @@
-/local/
 /data/
 /gold/
 /.venv/
@@ -20,7 +19,6 @@ coach_*
 *.pdf
 *.xml
 *.json
-*.csv
 !/templates/*.csv
 !/templates/*.json
 
